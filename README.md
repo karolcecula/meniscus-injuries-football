@@ -13,8 +13,9 @@ The analysis provides football agents with a base-rate view of how players typic
 |---|---|
 | [`notebooks/01_data_audit.ipynb`](notebooks/01_data_audit.ipynb) | Data audit: checks what the Transfermarkt data can and cannot measure (tables, keys, coverage of matches before and after a meniscal injury). Findings are written at the end of each step. |
 | [`notebooks/02_cohort.ipynb`](notebooks/02_cohort.ipynb) | Builds the cohort step by step, from 1,863 meniscal injuries to 158 players (one row per player). After every step the numbers are checked against the audit. Saves `data/processed/cohort.csv` (27 columns). |
-| `03_data_analysis.ipynb` (in progress) | The analysis. Reads only `data/processed/cohort.csv`, never the raw tables. |
+| [`notebooks/03_data_analysis.ipynb`](notebooks/03_data_analysis.ipynb) | The analysis, in six questions: Q1 how fast players return, Q2 how much of their minutes they get back (with a benchmark from the year before), Q3 at what level they play, Q4 what differs between players (absence length, age, position), Q5 whether the results depend on our choices, Q6 who is missing from the numbers. Every question ends with an "in short" cell. It starts from `data/processed/cohort.csv`, which it never changes; two marked cells (Q2.9 and Q5.1) read the raw tables `appearances`, `games` and `player_injuries` again for a check. |
 
+Run the notebooks in this order. `02_cohort.ipynb` writes `data/processed/cohort.csv`, which `03_data_analysis.ipynb` reads; the file is not stored in the repository.
 
 ## Data
 
@@ -44,4 +45,4 @@ Python 3.14, pandas 3.0.6
 
 ## Status
 
-Data audit and cohort are finished (158 players). The analysis notebook is in progress.
+Data audit and cohort are finished (158 players). Notebook 03 covers Q1 to Q6 and was run from top to bottom without errors; each question ends with an "in short" cell.
